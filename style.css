@@ -289,3 +289,10 @@ tbody tr:nth-child(even){background:#fbf9f3}
 .org img{flex:none;height:56px;width:auto}
 .org img[alt^="서울"]{height:34px}
 @media(max-width:600px){.org{flex-direction:column;text-align:center}.org img{height:52px}.org img[alt^="서울"]{height:30px}}
+
+.topbrand{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.45rem 1rem;background:var(--ivory);border-bottom:1px solid var(--line);font-size:.85rem;font-weight:700}
+.topbrand img{display:block;width:auto;flex:none;height:28px;background:transparent}
+.topbrand img[alt^="서울"]{height:19px}
+.topbrand .tb{display:flex;align-items:center;gap:.45rem;color:inherit;text-decoration:none}
+.topbrand i{width:1px;height:18px;background:var(--line)}
+@media print{.topbrand{display:none}}
