@@ -343,7 +343,8 @@ tbody tr:nth-child(even){background:#fbf9f3}
 /* 챕터: 마우스 방향으로 기울기 */
 .ch-fig img{transform:perspective(900px) translate(var(--tx,0),var(--ty,0)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) rotateZ(var(--rz,0deg));transition:transform 160ms ease-out;will-change:transform}
 
-/* 푸터: 맨 위로 링크와 AI 생성 마크를 왼쪽 글자 기준선에 정렬 */
-.foot-grid{grid-template-columns:1fr;gap:1rem}
-.foot-links{align-items:flex-start}
-.foot-ai{justify-content:flex-start;padding-top:.4rem}
+/* 푸터: 오른쪽 상단 "맨 위로", 오른쪽 하단 AI 생성 마크 (오른쪽 선 정렬) */
+.foot-grid{grid-template-columns:1fr auto;gap:2rem}
+.foot-links{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:1rem}
+.foot-links .fb-ai{width:132px!important;height:45px!important;max-width:132px!important;display:block}
+@media(max-width:600px){.foot-grid{grid-template-columns:1fr}.foot-links{gap:.8rem}.foot-links .fb-ai{width:110px!important;height:37px!important;max-width:110px!important}}
