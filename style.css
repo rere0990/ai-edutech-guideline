@@ -348,3 +348,10 @@ tbody tr:nth-child(even){background:#fbf9f3}
 .foot-links{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:1rem}
 .foot-links .fb-ai{width:132px!important;height:45px!important;max-width:132px!important;display:block}
 @media(max-width:600px){.foot-grid{grid-template-columns:1fr}.foot-links{gap:.8rem}.foot-links .fb-ai{width:110px!important;height:37px!important;max-width:110px!important}}
+
+/* 헤더 로고: 서울시교육청 × AI·EDUTECH */
+.logo{display:inline-flex;align-items:center;gap:.55em}
+.logo .lg-office{font-weight:700;font-size:.82em;letter-spacing:-.03em;color:#444}
+.logo .lg-x{font-weight:400;font-size:.9em;color:#888;line-height:1}
+@media(max-width:700px){.logo .lg-office{font-size:.72em}.logo{gap:.4em}}
+@media(max-width:420px){.logo .lg-office,.logo .lg-x{display:none}}
