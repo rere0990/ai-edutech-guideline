@@ -192,17 +192,32 @@ $$('.dl').forEach(function(b){
   b.onclick=function(){toast('이 파일은 아직 연결되지 않았습니다. 위의 자료 폴더에서 받아 주세요.')};
 });
 
-/* ---------- 머리 기울기 (마우스만, 움직임 켜짐일 때) ---------- */
-$$('.heads,.ch-hero').forEach(function(zone){
+/* ---------- 머리 기울기 (마우스만, 움직임 켜짐일 때) ----------
+   홈: 마우스가 올라간 철학자가 원 밖으로 튀어나와 커지고 이름표가 뜹니다.
+   챕터: 철학자 이미지가 마우스가 있는 쪽(360도 어느 방향이든)을 바라보듯 기웁니다. 입체 모델이 아니라 평면 이미지의 기울임입니다. */
+function resetVars(zone){$$('img',zone).forEach(function(im){['--tx','--ty','--rot','--ry','--rx','--rz'].forEach(function(p){im.style.removeProperty(p)})})}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+$$('.heads').forEach(function(zone){
   zone.addEventListener('pointermove',function(e){
     if(!motionOn||e.pointerType!=='mouse')return;
     var r=zone.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    $$('img',zone).forEach(function(im){
-      if(zone.classList.contains('heads')){im.style.setProperty('--tx',(x*10)+'px');im.style.setProperty('--ty',(y*8)+'px');im.style.setProperty('--rot',(x*5)+'deg')}
-      else{im.style.setProperty('--ry',(x*16)+'deg');im.style.setProperty('--rx',(-y*10)+'deg')}
-    });
+    $$('img',zone).forEach(function(im){im.style.setProperty('--tx',(x*10)+'px');im.style.setProperty('--ty',(y*8)+'px');im.style.setProperty('--rot',(x*5)+'deg')});
   });
-  zone.addEventListener('pointerleave',function(){$$('img',zone).forEach(function(im){['--tx','--ty','--rot','--ry','--rx'].forEach(function(p){im.style.removeProperty(p)})})});
+  zone.addEventListener('pointerleave',function(){resetVars(zone)});
+});
+$$('.ch-hero').forEach(function(zone){
+  var im=$('.ch-fig img',zone);if(!im)return;
+  zone.addEventListener('pointermove',function(e){
+    if(!motionOn||e.pointerType!=='mouse')return;
+    var r=im.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=clamp((e.clientX-cx)/(window.innerWidth*.45),-1,1),dy=clamp((e.clientY-cy)/(window.innerHeight*.45),-1,1);
+    im.style.setProperty('--ry',(dx*38)+'deg');
+    im.style.setProperty('--rx',(-dy*28)+'deg');
+    im.style.setProperty('--rz',(dx*-dy*4)+'deg');
+    im.style.setProperty('--tx',(dx*14)+'px');
+    im.style.setProperty('--ty',(dy*10)+'px');
+  });
+  zone.addEventListener('pointerleave',function(){resetVars(zone)});
 });
 
 /* ---------- 긁어서 드러내기 ---------- */
