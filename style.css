@@ -280,3 +280,12 @@ tbody tr:nth-child(even){background:#fbf9f3}
   .mx-bar{top:60px}
 }
 @media print{.site-header,.scratch-scene,.toasts{display:none}details>.dbody{display:block!important}}
+
+.orgs{background:transparent;border-top:1px solid var(--line);padding:1.6rem 0}
+.orgs-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.2rem 3rem}
+.org{display:flex;align-items:center;gap:.9rem;font-size:.9rem;line-height:1.4}
+.org img{display:block;width:auto;max-width:100%;background:transparent}
+.org small{color:#555;font-size:.78rem}
+.org img{flex:none;height:56px;width:auto}
+.org img[alt^="서울"]{height:34px}
+@media(max-width:600px){.org{flex-direction:column;text-align:center}.org img{height:52px}.org img[alt^="서울"]{height:30px}}

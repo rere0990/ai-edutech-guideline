@@ -1,12 +1,12 @@
 (function(){
 'use strict';
-var PDF='assets/guideline.pdf';
+var PDF='guideline.pdf';
 /* 원본 PDF를 같은 사이트에 올려도 되는지 정해지기 전에는 false. true로 바꾸고 assets/guideline.pdf를 넣으면 쪽수 링크가 살아납니다. */
-var PDF_ON=false;
+var PDF_ON=true;
 var root=document.documentElement;
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-if(!PDF_ON){Array.prototype.slice.call(document.querySelectorAll('a[href*="assets/guideline.pdf"]')).forEach(function(a){var sp=document.createElement('span');sp.className=a.className.replace('pg','pg-off');sp.innerHTML=a.innerHTML;a.replaceWith(sp)})}
+if(!PDF_ON){Array.prototype.slice.call(document.querySelectorAll('a[href*="guideline.pdf"]')).forEach(function(a){var sp=document.createElement('span');sp.className=a.className.replace('pg','pg-off');sp.innerHTML=a.innerHTML;a.replaceWith(sp)})}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
 /* ---------- 토스트 ---------- */
