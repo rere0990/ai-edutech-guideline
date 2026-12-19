@@ -319,3 +319,9 @@ tbody tr:nth-child(even){background:#fbf9f3}
 .foot-brand .fb-s{height:30px}
 .foot-brand .fb-ai{height:48px;width:auto;margin-left:auto;display:block;flex:none}
 @media(max-width:600px){.foot-brand-in{justify-content:center}.fb-logos{gap:.6rem}.foot-brand .fb-g{height:38px}.foot-brand .fb-s{height:20px}.foot-brand .fb-ai{height:40px;margin:0 0 0 auto}}
+
+.fb-logos{margin:0 auto}
+.foot-brand-in{justify-content:center}
+.foot-ai{display:flex;justify-content:flex-end;padding-top:1.4rem;padding-bottom:1.4rem}
+.foot-ai .fb-ai{width:132px!important;height:45px!important;max-width:132px!important;display:block}
+@media(max-width:600px){.foot-ai .fb-ai{width:110px!important;height:37px!important;max-width:110px!important}}
