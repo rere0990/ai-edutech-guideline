@@ -87,7 +87,7 @@ h1,h2,h3,h4{line-height:1.15;margin:0}
 .h3{width:36%;aspect-ratio:1;left:50%;top:21%}
 .h4{width:34%;aspect-ratio:1;right:0;top:2%}
 .h2 img{animation-delay:-1.5s}.h3 img{animation-delay:-3s}.h4 img{animation-delay:-4.5s}
-@keyframes float{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}
 html.no-motion{scroll-behavior:auto}
 
