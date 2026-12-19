@@ -303,3 +303,12 @@ tbody tr:nth-child(even){background:#fbf9f3}
 .foot-orgs .org img{height:56px}
 .foot-orgs .org img[alt^="서울"]{height:34px}
 @media(max-width:600px){.foot-orgs .org img{height:52px}.foot-orgs .org img[alt^="서울"]{height:30px}}
+
+.foot-brand{margin-top:2rem;background:var(--ivory);padding:1rem 1.2rem}
+.foot-brand-in{display:flex;align-items:center;justify-content:center;gap:1.2rem;max-width:720px;margin:0 auto}
+.foot-brand .fb-g{height:54px;width:auto;flex:none;display:block}
+.foot-brand strong{font-size:1.3rem;color:var(--ink);white-space:nowrap}
+.foot-brand i{width:1px;height:38px;background:var(--line);flex:none}
+.foot-brand .fb-s{height:32px;width:auto;flex:none;display:block}
+@media(max-width:600px){.foot-brand-in{gap:.6rem}.foot-brand .fb-g{height:40px}.foot-brand strong{font-size:1rem}.foot-brand i{height:28px}.foot-brand .fb-s{height:22px}}
+.site-footer{padding-bottom:0}
