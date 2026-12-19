@@ -251,7 +251,7 @@ $$('.ch-hero').forEach(function(zone){
 
 /* ---------- 마우스 휠 한 번에 다음 구역으로 정확히 이동 ---------- */
 (function(){
-  var stops=[].concat($$('.hero'),$$('.scratch-scene'),$$('.top10'),$$('.directory'),$$('.ch-hero'),$$('.appendix'),$$('.site-footer'));
+  var stops=[].concat($$('.hero'),$$('.scratch-scene'),$$('.top10'),$$('.directory'),$$('.ch-hero'),$$('.ch-body'),$$('.appendix'),$$('.site-footer'));
   if(!stops.length)return;
   var head=$('.site-header'),locked=false,lastT=0,lastD=0,unlock=null;
   function hh(){return head?head.offsetHeight:0}
