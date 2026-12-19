@@ -220,6 +220,34 @@ $$('.ch-hero').forEach(function(zone){
   zone.addEventListener('pointerleave',function(){resetVars(zone)});
 });
 
+
+/* ---------- 휴대폰: 처음 보일 때 차례로 튀어나오고, 누르면 튀어나온 뒤 한 번 더 누르면 이동 ---------- */
+(function(){
+  var heads=$('#heads');if(!heads)return;
+  var list=$$('.head',heads),lastType='mouse',timer=null;
+  function clearPop(){list.forEach(function(h){h.classList.remove('is-pop')})}
+  heads.addEventListener('pointerdown',function(e){lastType=e.pointerType});
+  list.forEach(function(h){
+    h.addEventListener('click',function(e){
+      if(lastType==='mouse')return;
+      if(!h.classList.contains('is-pop')){e.preventDefault();clearPop();h.classList.add('is-pop');clearTimeout(timer)}
+    });
+  });
+  document.addEventListener('pointerdown',function(e){if(!heads.contains(e.target))clearPop()});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(en){
+    if(!en[0].isIntersecting)return;io.disconnect();
+    if(!motionOn||!window.matchMedia('(hover:none)').matches)return;
+    var i=0;(function step(){
+      clearPop();if(i>=list.length)return;
+      list[i].classList.add('is-pop');i++;timer=setTimeout(step,1100);
+    })();
+    setTimeout(function(){if(timer){clearTimeout(timer)}},list.length*1100+200);
+    setTimeout(clearPop,list.length*1100+1100);
+  },{threshold:.5});
+  io.observe(heads);
+})();
+
 /* ---------- 긁어서 드러내기 ---------- */
 (function(){
   var cv=$('#scratch-canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
