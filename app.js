@@ -248,6 +248,40 @@ $$('.ch-hero').forEach(function(zone){
   io.observe(heads);
 })();
 
+
+/* ---------- 마우스 휠 한 번에 다음 구역으로 정확히 이동 ---------- */
+(function(){
+  var stops=[].concat($$('.hero'),$$('.scratch-scene'),$$('.top10'),$$('.directory'),$$('.ch-hero'),$$('.appendix'),$$('.site-footer'));
+  if(!stops.length)return;
+  var head=$('.site-header'),locked=false,lastT=0,lastD=0,unlock=null;
+  function hh(){return head?head.offsetHeight:0}
+  function ys(){return stops.map(function(e){return Math.max(0,Math.round(e.getBoundingClientRect().top+window.pageYOffset-hh()))}).sort(function(a,b){return a-b})}
+  function go(y){
+    locked=true;clearTimeout(unlock);
+    window.scrollTo({top:y,behavior:motionOn?'smooth':'auto'});
+    unlock=setTimeout(function(){locked=false},motionOn?850:150);
+  }
+  window.addEventListener('wheel',function(e){
+    if(e.ctrlKey||e.shiftKey||e.deltaX&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(window.matchMedia('(max-width:700px)').matches)return;
+    var t=e.target;
+    if(t.closest&&t.closest('.search-panel,textarea,input,select,[data-nosnap]'))return;
+    var dy=e.deltaY;if(!dy)return;
+    var now=Date.now(),gap=now-lastT,prev=lastD;lastT=now;lastD=Math.abs(dy);
+    if(locked){e.preventDefault();return}
+    if(gap<90&&Math.abs(dy)<=prev){e.preventDefault();return}
+    var y=window.pageYOffset,vh=window.innerHeight,list=ys(),i,target=null,page=vh-hh()-48;
+    if(dy>0){
+      for(i=0;i<list.length;i++){if(list[i]>y+6){target=list[i]<=y+page+170?list[i]:y+page;break}}
+    }else{
+      for(i=list.length-1;i>=0;i--){if(list[i]<y-6){target=list[i]>=y-page-170?list[i]:y-page;break}}
+      if(target===null&&y>6)target=Math.max(0,y-page);
+    }
+    if(target===null)return;
+    e.preventDefault();go(target);
+  },{passive:false});
+})();
+
 /* ---------- 긁어서 드러내기 ---------- */
 (function(){
   var cv=$('#scratch-canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
